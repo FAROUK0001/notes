@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11141c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Notes Manager">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Notes Manager</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Notes Manager</h1>
+        <p id="generalAverage">General -</p>
+      </div>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle theme">Light</button>
+    </header>
+
+    <nav id="semesterTabs" class="tabs" aria-label="Semesters"></nav>
+
+    <section class="summary" aria-label="Semester summary">
+      <div>
+        <span>Average</span>
+        <strong id="avgValue">-</strong>
+      </div>
+      <div>
+        <span>Complete</span>
+        <strong id="completeValue">0/0</strong>
+      </div>
+      <div>
+        <span>Passed</span>
+        <strong id="passedValue">0</strong>
+      </div>
+    </section>
+
+    <section class="rules" aria-label="Grade rules">
+      <div class="rule-row">
+        <span id="ratioLabel">Exam 50% / TD 50%</span>
+        <button id="examDownBtn" type="button">-</button>
+        <button id="examUpBtn" type="button">+</button>
+      </div>
+      <div class="rule-row">
+        <span id="elimLabel">Elim 6.0</span>
+        <button id="elimToggleBtn" type="button">On</button>
+        <button id="elimDownBtn" type="button">-</button>
+        <button id="elimUpBtn" type="button">+</button>
+      </div>
+    </section>
+
+    <section class="actions" aria-label="Actions">
+      <button id="undoBtn" type="button">Undo</button>
+      <button id="redoBtn" type="button">Redo</button>
+      <button id="addBtn" type="button">Add</button>
+      <button id="deleteBtn" class="danger" type="button">Delete</button>
+      <button id="clearBtn" class="danger ghost" type="button">Clear</button>
+    </section>
+
+    <section id="moduleList" class="module-list" aria-label="Modules"></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
