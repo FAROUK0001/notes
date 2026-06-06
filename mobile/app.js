@@ -98,8 +98,9 @@ function currentSemester() {
 }
 
 function asGrade(value) {
-  if (value === "" || value === null || Number.isNaN(Number(value))) return null;
-  return Math.max(0, Math.min(20, Number(value)));
+  const normalized = String(value ?? "").trim().replace(",", ".");
+  if (normalized === "" || Number.isNaN(Number(normalized))) return null;
+  return Math.max(0, Math.min(20, Number(normalized)));
 }
 
 function fmt(value) {
@@ -323,11 +324,11 @@ function renderModules() {
       <div class="grades">
         <div class="field">
           <label>Exam</label>
-          <input class="grade-input exam" type="number" min="0" max="20" step="0.25" inputmode="decimal" value="${module.exam ?? ""}">
+          <input class="grade-input exam" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" value="${module.exam ?? ""}">
         </div>
         <div class="field">
           <label>TD</label>
-          <input class="grade-input td" type="number" min="0" max="20" step="0.25" inputmode="decimal" value="${module.td ?? ""}">
+          <input class="grade-input td" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" value="${module.td ?? ""}">
         </div>
       </div>
     `;
@@ -335,6 +336,22 @@ function renderModules() {
     const [nameInput, coefInput] = row.querySelectorAll(".module-head input");
     const examInput = row.querySelector(".exam");
     const tdInput = row.querySelector(".td");
+    const inputs = [nameInput, coefInput, examInput, tdInput];
+    const updateRowAverage = () => {
+      const average = row.querySelector(".module-average");
+      const nextAvg = moduleAverage(module, sem);
+      const eliminatedNow = moduleEliminated(module, sem);
+      average.className = `module-average ${eliminatedNow ? "warn" : avgClass(nextAvg)}`;
+      average.textContent = `${fmt(nextAvg)}${eliminatedNow ? " ELIM" : ""}`;
+    };
+
+    inputs.forEach((input) => {
+      input.addEventListener("click", (event) => event.stopPropagation());
+      input.addEventListener("focus", () => {
+        state.selectedModule = idx;
+        saveState();
+      });
+    });
 
     nameInput.addEventListener("change", () => {
       module.name = nameInput.value.trim().replaceAll(" ", "_") || module.name;
@@ -346,15 +363,17 @@ function renderModules() {
       saveState();
       render();
     });
-    examInput.addEventListener("change", () => {
+    examInput.addEventListener("input", () => {
       module.exam = asGrade(examInput.value);
       saveState();
-      render();
+      renderSummary();
+      updateRowAverage();
     });
-    tdInput.addEventListener("change", () => {
+    tdInput.addEventListener("input", () => {
       module.td = asGrade(tdInput.value);
       saveState();
-      render();
+      renderSummary();
+      updateRowAverage();
     });
 
     els.list.append(row);
